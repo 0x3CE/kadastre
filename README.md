@@ -29,7 +29,7 @@ uv run python -m kadastre.collect --dry-run   # ce qui serait téléchargé, et 
 uv run python -m kadastre.collect             # la collecte
 ```
 
-La planification locale est dans `ops/launchd/` (tous les jours à 12 h 30).
+La planification locale est dans `ops/launchd/` (tous les jours à 12 h 30). Le fonctionnement détaillé est dans [docs/collecte.md](docs/collecte.md).
 
 ## Architecture
 
