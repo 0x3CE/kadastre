@@ -15,6 +15,22 @@ Phase P0 (cadrage des sources), novembre 2026. MVP visé fin février 2027 : GLE
 
 Les fichiers bruts restent dans `data/`, jamais dans le dépôt.
 
+## Collecte quotidienne
+
+`src/kadastre/collect.py` télécharge chaque jour, sans jamais rien écraser :
+
+- GLEIF : le delta `LastDay` de `lei2` et `rr` (publication de 08:00 UTC), et chaque semaine le complet du dimanche ;
+- ESMA FIRDS : les DLTINS et FULCAN du jour, et chaque semaine les FULINS des catégories E et D.
+
+Les fichiers vont dans `data/raw/<source>/<type>/publication_date=AAAA-MM-JJ/`, avec une ligne par fichier dans `data/raw/manifest.csv` (taille, SHA-256, adresse). La fenêtre de 7 jours rattrape les jours où le Mac était éteint.
+
+```bash
+uv run python -m kadastre.collect --dry-run   # ce qui serait téléchargé, et le volume
+uv run python -m kadastre.collect             # la collecte
+```
+
+La planification locale est dans `ops/launchd/` (tous les jours à 12 h 30).
+
 ## Architecture
 
 À venir (schéma Mermaid, février 2027).
